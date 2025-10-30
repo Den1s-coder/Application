@@ -1,5 +1,6 @@
 ﻿using EventApp.Domain.Entity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,10 +11,8 @@ namespace EventApp.Infrastracture.Configurations
 {
     public class ParticipantConfiguration:IEntityTypeConfiguration<Participant>
     {
-        public void Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder<Participant> builder)
+        public void Configure(EntityTypeBuilder<Participant> builder)
         {
-            builder.HasKey(p => p.Id);
-
             builder.Property(p => p.EventId)
                 .IsRequired();
 

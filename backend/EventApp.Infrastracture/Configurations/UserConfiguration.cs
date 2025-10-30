@@ -1,17 +1,21 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using EventApp.Domain.Entity;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace EventApp.Infrastracture.Configurations
 {
     public class UserConfiguration:IEntityTypeConfiguration<User>
     {
-        public void Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder<User> builder)
+        public void Configure(EntityTypeBuilder<User> builder)
         {
             builder.HasKey(u => u.Id);
 
             builder.Property(u => u.Name)
                 .IsRequired()
                 .HasMaxLength(100);
+
+            builder.HasIndex(u => u.Email)
+                .IsUnique();
 
             builder.Property(u => u.Email)
                 .IsRequired()
@@ -21,7 +25,7 @@ namespace EventApp.Infrastracture.Configurations
                 .IsRequired();
 
             builder.HasMany(u => u.OrganizedEvents)
-                   .WithOne(e => e.OrganizerId)
+                   .WithOne(e => e.Organizer)
                    .HasForeignKey(e => e.OrganizerId);
 
             builder.HasMany(u => u.AttendingEvents)
