@@ -1,0 +1,24 @@
+﻿using EventApp.Domain.Entity;
+using EventApp.Infrastracture.Configurations;
+using Microsoft.EntityFrameworkCore;
+
+namespace EventApp.Infrastracture
+{
+    public class EventDbContext: DbContext
+    {
+        public EventDbContext(DbContextOptions<EventDbContext> options) : base(options)
+        {
+        }
+
+        public DbSet<User> Users { get; set; }
+        public DbSet<Event> Events { get; set; }
+        public DbSet<Participant> Participants { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.ApplyConfiguration(new UserConfiguration());
+            modelBuilder.ApplyConfiguration(new EventConfiguration());
+            modelBuilder.ApplyConfiguration(new ParticipantConfiguration());
+        }
+    }
+}

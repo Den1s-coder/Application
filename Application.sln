@@ -6,12 +6,21 @@ MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "backend", "backend", "{36D591C7-65C7-A0D1-1CBC-10CDE441BDC8}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventApp.Api", "backend\EventApp.Api\EventApp.Api.csproj", "{B6471CE9-50E2-47D0-84E0-AA15C6818B6C}"
+	ProjectSection(ProjectDependencies) = postProject
+		{BB394E06-1C06-4789-81DA-17C4B86BE3DB} = {BB394E06-1C06-4789-81DA-17C4B86BE3DB}
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventApp.Domain", "backend\EventApp.Domain\EventApp.Domain.csproj", "{13C37A71-48A4-471F-AB87-3FF9D86A0057}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventApp.Infrastracture", "backend\EventApp.Infrastracture\EventApp.Infrastracture.csproj", "{2493259B-2799-4C13-87D3-2576B79117CA}"
+	ProjectSection(ProjectDependencies) = postProject
+		{13C37A71-48A4-471F-AB87-3FF9D86A0057} = {13C37A71-48A4-471F-AB87-3FF9D86A0057}
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventApp.Application", "backend\EventApp.Application\EventApp.Application.csproj", "{BB394E06-1C06-4789-81DA-17C4B86BE3DB}"
+	ProjectSection(ProjectDependencies) = postProject
+		{13C37A71-48A4-471F-AB87-3FF9D86A0057} = {13C37A71-48A4-471F-AB87-3FF9D86A0057}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
