@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using EventApp.Application.DTO;
+using EventApp.Application.Interfaces.Service;
 using Microsoft.AspNetCore.Mvc;
+using System.Threading.Tasks;
 
 namespace EventApp.Api.Controllers
 {
@@ -7,16 +9,31 @@ namespace EventApp.Api.Controllers
     [ApiController]
     public class AuthController : ControllerBase
     {
-        [HttpPost("login")]
-        public IActionResult Login()
+        private readonly IAuthService _authService;
+
+        public AuthController(IAuthService authService)
         {
-            return Ok("Login successful");
+            _authService = authService;
+        }
+
+        [HttpPost("login")]
+        public async Task<IActionResult> Login([FromBody] LoginDto loginDto)
+        {
+            var token = await _authService.LoginAsync(loginDto.Username, loginDto.Password);
+
+            return Ok(token);
         }
 
         [HttpPost("register")]
-        public IActionResult Register()
+        public async Task<IActionResult> Register([FromBody] RegisterDto registerDto)
         {
-            return Ok("Registration successful");
+            await _authService.RegisterAsync(
+                registerDto.Name,
+                registerDto.Email,
+                registerDto.Password
+            );
+
+            return Ok();
         }
     }
 }
