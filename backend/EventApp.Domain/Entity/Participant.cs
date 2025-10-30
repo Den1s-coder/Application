@@ -14,10 +14,15 @@ namespace EventApp.Domain.Entity
         public User User { get; set; }
         public DateTime RegisteredAt { get; set; } = DateTime.Now;
 
-        public Participant(Guid eventId, Guid userId)
+        private Participant(Guid eventId, Guid userId)
         {
             EventId = eventId;
             UserId = userId;
+        }
+
+        public static Participant Create(Guid eventId, Guid userId)
+        {
+            return new Participant(eventId, userId);
         }
     }
 }

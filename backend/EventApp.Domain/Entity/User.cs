@@ -15,12 +15,17 @@ namespace EventApp.Domain.Entity
         public List<Event> OrganizedEvents { get; set; } = new List<Event>();
         public List<Participant> AttendingEvents { get; set; } = new List<Participant>();
 
-        public User(string name, string email, string passwordHash)
+        private User(string name, string email, string passwordHash)
         {
             Id = Guid.NewGuid();
             Name = name;
             Email = email;
             PasswordHash = passwordHash;
+        }
+
+        public static User Create(string name, string email, string passwordHash)
+        {
+            return new User(name, email, passwordHash);
         }
     }
 }
