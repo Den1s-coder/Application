@@ -1,7 +1,7 @@
 ﻿using EventApp.Domain.Entity;
 using EventApp.Domain.Interfaces;
 using EventApp.Domain.Interfaces.Repos;
-using EventApp.Domain.Interfaces.Service;
+using EventApp.Application.Interfaces.Service;
 using Microsoft.AspNetCore.Identity;
 
 namespace EventApp.Application.Service
